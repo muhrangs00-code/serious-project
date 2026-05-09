@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shelter Gym | Ultra-Premium Performance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        charcoal: { 950:'#0a0a0b', 900:'#111113', 800:'#1a1a1e', 700:'#232328', 600:'#2e2e35' },
+        crimson:  { 400:'#ff4d6d', 500:'#e8192c', 600:'#c2001f', glow:'rgba(232,25,44,0.28)' }
+      },
+      fontFamily: { sans: ['Poppins','ui-sans-serif','system-ui'] }
+    }
+  }
+}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #0a0a0b;
+    color: #e2e4e9;
+    overflow-x: hidden;
+  }
+
+  /* ── Cinematic bg ── */
+  .cinema-bg {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 50% at 10% 0%,   rgba(232,25,44,0.09)  0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 90% 100%,  rgba(232,25,44,0.06)  0%, transparent 55%),
+      radial-gradient(ellipse 80% 60% at 50% 50%,   rgba(20,20,26,0.98)   0%, transparent 100%),
+      #0a0a0b;
+  }
+  /* Moving scan-line overlay */
+  .cinema-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255,255,255,0.012) 3px, rgba(255,255,255,0.012) 4px);
+    animation: scanMove 8s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes scanMove { from { background-position: 0 0; } to { background-position: 0 80px; } }
+
+  /* ── Glassmorphism card ── */
+  .glass {
+    background: rgba(255,255,255,0.035);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+  .glass-crimson {
+    background: rgba(232,25,44,0.06);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid rgba(232,25,44,0.22);
+  }
+
+  /* ── Neon text ── */
+  .text-neon { color: #e8192c; text-shadow: 0 0 28px rgba(232,25,44,0.6), 0 0 60px rgba(232,25,44,0.25); }
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #e8192c;
+    text-shadow: none;
+  }
+
+  /* ── Glow btn ── */
+  .btn-crimson {
+    background: linear-gradient(135deg, #e8192c 0%, #c2001f 100%);
+    box-shadow: 0 0 32px rgba(232,25,44,0.45), 0 4px 20px rgba(0,0,0,0.5);
+    transition: all 0.3s;
+  }
+  .btn-crimson:hover {
+    box-shadow: 0 0 55px rgba(232,25,44,0.7), 0 8px 30px rgba(0,0,0,0.5);
+    transform: translateY(-2px) scale(1.02);
+  }
+  .btn-ghost {
+    border: 1px solid rgba(255,255,255,0.15);
+    transition: all 0.3s;
+  }
+  .btn-ghost:hover {
+    border-color: rgba(232,25,44,0.5);
+    color: #e8192c;
+    background: rgba(232,25,44,0.06);
+    transform: translateY(-2px);
+  }
+
+  /* ── Stat card hover ── */
+  .stat-card {
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .stat-card:hover {
+    border-color: rgba(232,25,44,0.35) !important;
+    transform: translateY(-3px);
+  }
+
+  /* ── Pricing card featured glow ── */
+  .featured-glow {
+    box-shadow: 0 0 80px rgba(232,25,44,0.14), 0 20px 60px rgba(0,0,0,0.6);
+  }
+  .featured-glow::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #e8192c, transparent);
+  }
+  .price-card {
+    transition: transform 0.35s, box-shadow 0.35s;
+  }
+  .price-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  }
+
+  /* ── Form focus ── */
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: rgba(232,25,44,0.5) !important;
+    box-shadow: 0 0 0 3px rgba(232,25,44,0.1);
+  }
+
+  /* ── Pulse dot ── */
+  .pulse-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #e8192c;
+    box-shadow: 0 0 10px #e8192c;
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.6); }
+  }
+
+  /* ── Divider ── */
+  .divider-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232,25,44,0.25), transparent);
+  }
+
+  /* ── Scroll indicator ── */
+  .scroll-line {
+    position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .scroll-line span { font-size: 10px; letter-spacing: 0.2em; color: rgba(255,255,255,0.25); text-transform: uppercase; }
+  .scroll-line .bar {
+    width: 1px; height: 48px;
+    background: linear-gradient(to bottom, rgba(232,25,44,0.7), transparent);
+    animation: dropBar 2s ease-in-out infinite;
+  }
+  @keyframes dropBar {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ── Checkmark icon ── */
+  .check-ring {
+    width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+    background: rgba(232,25,44,0.1);
+    border: 1px solid rgba(232,25,44,0.3);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .check-ring svg { width: 11px; height: 11px; stroke: #e8192c; fill: none; stroke-width: 2.5; }
+
+  /* ── Eyebrow tag ── */
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+    color: #e8192c;
+    border: 1px solid rgba(232,25,44,0.2);
+    background: rgba(232,25,44,0.06);
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 18px;
+  }
+
+  /* ── Nav active indicator ── */
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 1px;
+    background: #e8192c; transform: scaleX(0); transition: transform 0.25s;
+  }
+  .nav-link:hover::after { transform: scaleX(1); }
+
+  /* ── Mobile menu ── */
+  @media (max-width: 640px) {
+    .hero-title { font-size: 52px !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cinema-bg"></div>
+
+<div class="relative z-10">
+
+  <!-- ─────── NAV ─────── -->
+  <nav class="sticky top-0 z-50 border-b border-white/5" style="background:rgba(10,10,11,0.8);backdrop-filter:blur(24px);">
+    <div class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+      <a href="#" class="font-black text-white tracking-[0.15em] text-xl uppercase">
+        SHELTER <span class="text-neon">GYM</span>
+      </a>
+      <div class="flex items-center gap-8">
+        <a href="#pricing" class="nav-link hidden sm:block text-xs font-semibold tracking-widest uppercase text-white/60 hover:text-white transition">Plans</a>
+        <a href="#contact" class="nav-link hidden sm:block text-xs font-semibold tracking-widest uppercase text-white/60 hover:text-white transition">Contact</a>
+        <a href="#contact" class="btn-crimson text-white text-xs font-bold tracking-widest uppercase px-5 py-2.5 rounded-lg">Join Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─────── HERO ─────── -->
+  <section class="relative min-h-screen flex items-center" style="padding: 80px 0 120px;">
+    <div class="max-w-6xl mx-auto px-6 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+        <!-- Left copy -->
+        <div data-aos="fade-right" data-aos-duration="900">
+          <div class="eyebrow"><span class="pulse-dot"></span> Private Performance Club</div>
+          <h1 style="font-size:clamp(56px,8vw,96px); font-weight:900; line-height:0.92; letter-spacing:-0.02em;" class="text-white mb-6">
+            FORGE<br>
+            YOUR<br>
+            <span class="text-outline">LIMIT.</span>
+          </h1>
+          <p class="text-white/40 font-light leading-relaxed text-base max-w-md mb-10">
+            Shelter Gym is engineered for athletes who demand precision coaching, elite equipment, and a cinematic training environment built for peak performance.
+          </p>
+          <div class="flex gap-4 flex-wrap">
+            <a href="#contact" class="btn-crimson text-white font-bold text-sm tracking-widest uppercase px-8 py-4 rounded-xl">Start Training</a>
+            <a href="#pricing" class="btn-ghost text-white/70 font-semibold text-sm tracking-widest uppercase px-8 py-4 rounded-xl">View Plans</a>
+          </div>
+        </div>
+
+        <!-- Right stats glass panel -->
+        <div data-aos="fade-left" data-aos-duration="900" data-aos-delay="150">
+          <div class="glass rounded-3xl p-7 relative overflow-hidden">
+            <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(232,25,44,0.4),transparent);"></div>
+            <p class="text-xs font-semibold tracking-[0.2em] uppercase text-white/30 mb-5">Performance Stats</p>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="stat-card glass rounded-2xl p-5 border border-white/5">
+                <p class="text-xs text-white/35 tracking-widest uppercase mb-3">Trainers</p>
+                <p class="font-black text-white/90 leading-none" style="font-size:44px;">18<span class="text-neon text-3xl">+</span></p>
+              </div>
+              <div class="stat-card glass rounded-2xl p-5 border border-white/5">
+                <p class="text-xs text-white/35 tracking-widest uppercase mb-3">Weekly Classes</p>
+                <p class="font-black text-white/90 leading-none" style="font-size:44px;">40</p>
+              </div>
+              <div class="stat-card glass rounded-2xl p-5 border border-white/5">
+                <p class="text-xs text-white/35 tracking-widest uppercase mb-3">Open Daily</p>
+                <p class="font-black text-white/90 leading-none" style="font-size:30px;">05:00<br><span class="text-neon">–</span>23:00</p>
+              </div>
+              <div class="stat-card glass rounded-2xl p-5 border border-white/5">
+                <p class="text-xs text-white/35 tracking-widest uppercase mb-3">Member Rating</p>
+                <p class="font-black text-neon leading-none" style="font-size:44px;">4.9</p>
+                <p class="text-xs text-white/30 mt-1">out of 5.0</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-line">
+      <div class="bar"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <div class="divider-line"></div>
+
+  <!-- ─────── PRICING ─────── -->
+  <section id="pricing" class="py-28 px-6">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="mb-16" data-aos="fade-up" data-aos-duration="700">
+        <div class="eyebrow">// Membership Tiers</div>
+        <h2 style="font-size:clamp(38px,5vw,62px); font-weight:900; letter-spacing:-0.02em;" class="text-white leading-none mb-3">
+          CHOOSE YOUR<br><span class="text-outline">INTENSITY.</span>
+        </h2>
+        <p class="text-white/35 font-light text-sm max-w-sm mt-4">Two tiers. Zero excuses. Pick the plan that matches your fire.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+
+        <!-- Basic -->
+        <div class="price-card glass rounded-3xl p-9 relative overflow-hidden" data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">
+          <div style="position:absolute;top:-80px;right:-80px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.015);pointer-events:none;"></div>
+          <p class="text-xs font-bold tracking-[0.2em] uppercase text-white/30 mb-1">Tier 01</p>
+          <h3 class="font-black text-white text-4xl tracking-tight mb-2">BASIC</h3>
+          <p class="text-white/35 text-sm font-light mb-8">Independent training, your terms.</p>
+          <div class="flex items-baseline gap-1 mb-2">
+            <span class="text-xl font-semibold text-white/50">$</span>
+            <span class="font-black text-white leading-none" style="font-size:72px; letter-spacing:-0.04em;">29</span>
+            <span class="text-sm text-white/30 self-end pb-3">/mo</span>
+          </div>
+          <div class="h-px my-8" style="background:rgba(255,255,255,0.07);"></div>
+          <ul class="space-y-4 mb-10">
+            <li class="flex items-center gap-3 text-sm text-white/60"><span class="check-ring"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Full gym floor access</li>
+            <li class="flex items-center gap-3 text-sm text-white/60"><span class="check-ring"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Standard equipment use</li>
+            <li class="flex items-center gap-3 text-sm text-white/60"><span class="check-ring"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>1 fitness assessment / month</li>
+          </ul>
+          <a href="#contact" class="btn-ghost block text-center text-white/70 font-bold text-xs tracking-[0.18em] uppercase py-4 rounded-xl">Select Basic</a>
+        </div>
+
+        <!-- Pro -->
+        <div class="price-card glass-crimson rounded-3xl p-9 relative overflow-hidden featured-glow" data-aos="fade-up" data-aos-duration="700" data-aos-delay="200">
+          <div style="position:absolute;top:-100px;right:-100px;width:250px;height:250px;border-radius:50%;background:rgba(232,25,44,0.06);pointer-events:none;"></div>
+          <div class="absolute top-7 right-7">
+            <span class="text-xs font-black tracking-[0.15em] uppercase text-white px-3 py-1.5 rounded-full btn-crimson">Most Popular</span>
+          </div>
+          <p class="text-xs font-bold tracking-[0.2em] uppercase text-crimson-400 mb-1">Tier 02</p>
+          <h3 class="font-black text-white text-4xl tracking-tight mb-2">PRO</h3>
+          <p class="text-white/50 text-sm font-light mb-8">Elite support. Measurable results.</p>
+          <div class="flex items-baseline gap-1 mb-2">
+            <span class="text-xl font-semibold text-neon">$</span>
+            <span class="font-black text-white leading-none" style="font-size:72px; letter-spacing:-0.04em;">59</span>
+            <span class="text-sm text-white/30 self-end pb-3">/mo</span>
+          </div>
+          <div class="h-px my-8" style="background:rgba(232,25,44,0.2);"></div>
+          <ul class="space-y-4 mb-10">
+            <li class="flex items-center gap-3 text-sm text-white/75"><span class="check-ring"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Everything in Basic</li>
+            <li class="flex items-center gap-3 text-sm text-white/75"><span class="check-ring"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Unlimited group classes</li>
+            <li class="flex items-center gap-3 text-sm text-white/75"><span class="check-ring"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Weekly coaching check-ins</li>
+            <li class="flex items-center gap-3 text-sm text-white/75"><span class="check-ring"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Nutrition guidance included</li>
+          </ul>
+          <a href="#contact" class="btn-crimson block text-center text-white font-bold text-xs tracking-[0.18em] uppercase py-4 rounded-xl">Select Pro</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider-line"></div>
+
+  <!-- ─────── CONTACT ─────── -->
+  <section id="contact" class="py-28 px-6">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="glass rounded-3xl p-10 sm:p-14 relative overflow-hidden" data-aos="fade-up" data-aos-duration="800">
+        <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(232,25,44,0.5),transparent);"></div>
+        <div style="position:absolute;bottom:-120px;right:-120px;width:300px;height:300px;border-radius:50%;background:rgba(232,25,44,0.04);pointer-events:none;filter:blur(30px);"></div>
+
+        <div class="mb-10" data-aos="fade-up" data-aos-delay="100">
+          <div class="eyebrow">// Get Started</div>
+          <h2 style="font-size:clamp(34px,4.5vw,54px); font-weight:900; letter-spacing:-0.02em;" class="text-white leading-none mb-3">
+            READY TO<br><span class="text-outline">TRAIN?</span>
+          </h2>
+          <p class="text-white/35 text-sm font-light mt-4 max-w-sm">Drop your details and our team will reach out within 24 hours to get you started.</p>
+        </div>
+
+        <form onsubmit="return false;" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="flex flex-col gap-2" data-aos="fade-up" data-aos-delay="150">
+            <label class="text-xs font-semibold tracking-[0.15em] uppercase text-white/30">Full Name</label>
+            <input type="text" placeholder="Your name"
+              class="glass rounded-xl px-5 py-4 text-sm text-white font-light placeholder-white/15 border border-white/07 transition-all duration-300"
+              style="background:rgba(255,255,255,0.03);">
+          </div>
+          <div class="flex flex-col gap-2" data-aos="fade-up" data-aos-delay="200">
+            <label class="text-xs font-semibold tracking-[0.15em] uppercase text-white/30">Email Address</label>
+            <input type="email" placeholder="you@example.com"
+              class="glass rounded-xl px-5 py-4 text-sm text-white font-light placeholder-white/15 border border-white/07 transition-all duration-300"
+              style="background:rgba(255,255,255,0.03);">
+          </div>
+          <div class="flex flex-col gap-2 col-span-full" data-aos="fade-up" data-aos-delay="250">
+            <label class="text-xs font-semibold tracking-[0.15em] uppercase text-white/30">Message</label>
+            <textarea rows="4" placeholder="Tell us your fitness goals..."
+              class="glass rounded-xl px-5 py-4 text-sm text-white font-light placeholder-white/15 border border-white/07 transition-all duration-300 resize-none"
+              style="background:rgba(255,255,255,0.03);"></textarea>
+          </div>
+          <div class="col-span-full" data-aos="fade-up" data-aos-delay="300">
+            <button type="submit" class="btn-crimson text-white font-bold text-xs tracking-[0.2em] uppercase px-10 py-4 rounded-xl">
+              Send Message &rarr;
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider-line"></div>
+
+  <!-- ─────── REGISTRATION FORM ─────── -->
+  <section id="register" class="py-28 px-6">
+    <div class="max-w-xl mx-auto">
+
+      <div class="text-center mb-12" data-aos="fade-up" data-aos-duration="700">
+        <div class="eyebrow mx-auto w-fit">// Join the Tribe</div>
+        <h2 style="font-size:clamp(32px,4.5vw,52px); font-weight:900; letter-spacing:-0.02em;" class="text-white leading-none mb-3">
+          START YOUR<br><span class="text-outline">JOURNEY.</span>
+        </h2>
+        <p class="text-white/35 text-sm font-light mt-4">Daftar sekarang. Kami akan menghubungi kamu dalam 24 jam.</p>
+      </div>
+
+      <div class="glass rounded-3xl p-10 relative overflow-hidden" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+        <!-- top accent line -->
+        <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:60%;height:1px;background:linear-gradient(90deg,transparent,rgba(232,25,44,0.55),transparent);"></div>
+        <!-- bg glow blob -->
+        <div style="position:absolute;bottom:-100px;left:-80px;width:260px;height:260px;border-radius:50%;background:rgba(232,25,44,0.04);filter:blur(40px);pointer-events:none;"></div>
+
+        <div class="flex flex-col gap-6 relative z-10">
+
+          <!-- Name -->
+          <div class="flex flex-col gap-2">
+            <label for="reg-name" class="text-xs font-semibold tracking-[0.18em] uppercase text-white/30">Nama Lengkap</label>
+            <input id="reg-name" type="text" placeholder="Masukkan nama kamu"
+              class="glass rounded-xl px-5 py-4 text-sm text-white font-light placeholder-white/20 border border-white/07 transition-all duration-300"
+              style="background:rgba(255,255,255,0.03);">
+          </div>
+
+          <!-- Phone -->
+          <div class="flex flex-col gap-2">
+            <label for="reg-phone" class="text-xs font-semibold tracking-[0.18em] uppercase text-white/30">No. WhatsApp</label>
+            <input id="reg-phone" type="tel" placeholder="+62 812 xxxx xxxx"
+              class="glass rounded-xl px-5 py-4 text-sm text-white font-light placeholder-white/20 border border-white/07 transition-all duration-300"
+              style="background:rgba(255,255,255,0.03);">
+          </div>
+
+          <!-- Plan selector -->
+          <div class="flex flex-col gap-2">
+            <label class="text-xs font-semibold tracking-[0.18em] uppercase text-white/30">Pilih Plan</label>
+            <div class="grid grid-cols-2 gap-3" id="plan-selector">
+              <button type="button" onclick="selectPlan(this,'Basic')"
+                class="plan-btn glass rounded-xl py-4 text-sm font-bold tracking-widest uppercase text-white/50 border border-white/07 transition-all duration-300 hover:border-crimson/40 hover:text-white">
+                Basic — $29
+              </button>
+              <button type="button" onclick="selectPlan(this,'Pro')"
+                class="plan-btn glass-crimson rounded-xl py-4 text-sm font-bold tracking-widest uppercase text-crimson-400 border border-crimson/40 transition-all duration-300">
+                Pro — $59
+              </button>
+            </div>
+            <input type="hidden" id="reg-plan" value="Pro">
+          </div>
+
+          <!-- Submit -->
+          <button type="button" onclick="handleRegister()"
+            class="btn-crimson text-white font-bold text-xs tracking-[0.22em] uppercase py-4 rounded-xl mt-2 w-full">
+            Daftar Sekarang →
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─────── CUSTOM MODAL ─────── -->
+  <div id="welcome-modal"
+    style="display:none; position:fixed; inset:0; z-index:9999; align-items:center; justify-content:center; padding:24px;">
+    <!-- Backdrop -->
+    <div id="modal-backdrop"
+      style="position:absolute; inset:0; background:rgba(5,5,7,0.82); backdrop-filter:blur(12px);"
+      onclick="closeModal()"></div>
+    <!-- Card -->
+    <div id="modal-card"
+      style="position:relative; width:100%; max-width:440px; border-radius:28px; overflow:hidden;
+             background:rgba(18,18,22,0.95); border:1px solid rgba(232,25,44,0.22);
+             box-shadow:0 0 100px rgba(232,25,44,0.18), 0 40px 80px rgba(0,0,0,0.7);
+             transform:scale(0.88) translateY(20px); opacity:0;
+             transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1), opacity 0.35s ease;">
+      <!-- top glow line -->
+      <div style="height:1px; background:linear-gradient(90deg,transparent,#e8192c,transparent);"></div>
+      <div style="padding:48px 40px 44px; text-align:center;">
+        <!-- Icon ring -->
+        <div style="width:72px; height:72px; border-radius:50%; margin:0 auto 24px;
+                    background:rgba(232,25,44,0.1); border:1px solid rgba(232,25,44,0.35);
+                    display:flex; align-items:center; justify-content:center;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e8192c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <!-- Title -->
+        <p style="font-size:11px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:rgba(232,25,44,0.8); margin-bottom:10px;">Registration Confirmed</p>
+        <h3 id="modal-headline"
+          style="font-size:26px; font-weight:900; letter-spacing:-0.02em; color:#fff; line-height:1.2; margin-bottom:16px;"></h3>
+        <p style="font-size:13px; color:rgba(255,255,255,0.4); font-weight:300; line-height:1.7; margin-bottom:32px;">
+          Instructor kami akan menghubungi kamu dalam <span style="color:rgba(232,25,44,0.9); font-weight:600;">24 jam</span> via WhatsApp yang kamu daftarkan.
+        </p>
+        <!-- Divider -->
+        <div style="height:1px; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.07),transparent); margin-bottom:28px;"></div>
+        <!-- Close btn -->
+        <button onclick="closeModal()"
+          style="background:linear-gradient(135deg,#e8192c,#c2001f);
+                 color:#fff; font-weight:700; font-size:11px; letter-spacing:0.2em; text-transform:uppercase;
+                 padding:14px 36px; border-radius:12px; border:none; cursor:pointer; width:100%;
+                 box-shadow:0 0 28px rgba(232,25,44,0.4);
+                 transition:all 0.25s;">
+          Siap, Gas! 🔥
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────── FOOTER ─────── -->
+  <footer class="border-t border-white/5 py-8 px-6 text-center">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="font-black text-white/20 tracking-[0.15em] text-sm uppercase">SHELTER <span class="text-neon opacity-50">GYM</span></p>
+      <p class="text-white/15 text-xs">© 2025 Shelter Gym. All rights reserved.</p>
+    </div>
+  </footer>
+
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ once: true, easing: 'ease-out-cubic' });
+
+  // ── Plan selector ──
+  function selectPlan(btn, plan) {
+    document.getElementById('reg-plan').value = plan;
+    document.querySelectorAll('.plan-btn').forEach(b => {
+      b.style.borderColor = 'rgba(255,255,255,0.07)';
+      b.style.color = 'rgba(255,255,255,0.5)';
+      b.style.background = 'rgba(255,255,255,0.035)';
+    });
+    btn.style.borderColor = 'rgba(232,25,44,0.5)';
+    btn.style.color = '#ff4d6d';
+    btn.style.background = 'rgba(232,25,44,0.08)';
+  }
+
+  // ── Registration handler ──
+  function handleRegister() {
+    const name  = document.getElementById('reg-name').value.trim();
+    const phone = document.getElementById('reg-phone').value.trim();
+    if (!name)  { shakeInput('reg-name');  return; }
+    if (!phone) { shakeInput('reg-phone'); return; }
+    document.getElementById('modal-headline').textContent = 'Welcome to the Tribe, ' + name + '!';
+    openModal();
+  }
+
+  // ── Shake invalid input ──
+  function shakeInput(id) {
+    const el = document.getElementById(id);
+    el.style.borderColor = 'rgba(232,25,44,0.7)';
+    el.style.boxShadow   = '0 0 0 3px rgba(232,25,44,0.15)';
+    el.animate([
+      { transform: 'translateX(0)' },
+      { transform: 'translateX(-7px)' },
+      { transform: 'translateX(7px)' },
+      { transform: 'translateX(-5px)' },
+      { transform: 'translateX(5px)' },
+      { transform: 'translateX(0)' }
+    ], { duration: 380, easing: 'ease-out' });
+    el.focus();
+  }
+
+  // ── Modal open / close ──
+  function openModal() {
+    const modal = document.getElementById('welcome-modal');
+    const card  = document.getElementById('modal-card');
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      card.style.transform = 'scale(1) translateY(0)';
+      card.style.opacity   = '1';
+    }));
+  }
+
+  function closeModal() {
+    const modal = document.getElementById('welcome-modal');
+    const card  = document.getElementById('modal-card');
+    card.style.transform = 'scale(0.88) translateY(20px)';
+    card.style.opacity   = '0';
+    setTimeout(() => {
+      modal.style.display = 'none';
+      document.body.style.overflow = '';
+      document.getElementById('reg-name').value  = '';
+      document.getElementById('reg-phone').value = '';
+    }, 380);
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
